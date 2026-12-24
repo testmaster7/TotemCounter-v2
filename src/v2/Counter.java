@@ -47,6 +47,7 @@ public final class Counter {
  static class_1799 icon;
  public static void tick(){
   var m=mc();var me=m.field_1724;
+  Bindings.poll(m);
   if(connection!=m.method_1562()||me==null){
    connection=m.method_1562();fight.clear();roster.rows.clear();dead=false;stock=0;
   }
@@ -64,15 +65,6 @@ public final class Counter {
   if(now&&!dead&&opt[5])fight.clear();
   dead=now;
   if(opt[7]||opt[8])stock=me.method_31548().method_18861(class_1802.field_8288);
- }
- public static boolean key(int key){
-  if(mc().field_1755!=null||mc().field_1724==null)return false;
-  if(key=='L'){mc().method_1507(new Settings(null));return true;}
-  if(key==298&&on(1)){roster.toggle();save();return false;} // GLFW_KEY_F9
-  if(key==299&&opt[0]){
-   fight.clear();mc().field_1724.method_7353(class_2561.method_43470(Settings.tr(23)),true);
-  }
-  return false;
  }
  static String nick(class_1657 p){
   var handler=mc().method_1562();

@@ -1,24 +1,20 @@
-"""Build from a local Fabric installation using JDK 21 and Python 3.10+."""
+"""Rebuild a selected version with a JDK and a matching Minecraft/Fabric classpath."""
+import os,sys,subprocess,shutil,zipfile
 from pathlib import Path
-import sys,subprocess,os,shutil
-
-if len(sys.argv)!=4:
-    sys.exit('python rebuild.py <client-intermediary.jar> <launcher-libraries-directory> <modmenu.jar>')
-client,libs,menu=map(lambda p:Path(p).resolve(),sys.argv[1:])
-os.chdir(Path(__file__).parent)
-paths=[client,menu]
-for prefix in ['fabric-loader-','sponge-mixin-','authlib-','brigadier-','datafixerupper-','fastutil-','gson-','guava-','joml-','netty-buffer-','netty-common-']:
-    choices=[p for p in libs.rglob(prefix+'*.jar') if p.name[len(prefix)].isdigit() and not p.name.endswith(('-sources.jar','-javadoc.jar'))]
-    if not choices:sys.exit('Missing '+prefix+'*.jar')
-    paths.append(max(choices,key=lambda p:p.stat().st_mtime))
-for p in paths:
-    if not p.is_file():sys.exit('Missing '+str(p))
-    print(p)
+from generate import versions,generate,ROOT
+if len(sys.argv)!=4 or sys.argv[1] not in versions:
+    sys.exit("python rebuild.py <version> <classpath> <fabric-api.jar>")
+v,cp,api=sys.argv[1:]
+d=ROOT/'build'/v
+if d.exists():shutil.rmtree(d)
+generate(v,d)
+with zipfile.ZipFile(api) as z:
+    name=next(s for s in z.namelist() if 'fabric-key-binding-api-' in s or 'fabric-key-mapping-api-' in s)
+    (d/'keys.jar').write_bytes(z.read(name))
+target='25' if v.startswith('26.') else '21'
 def run(*args):subprocess.run(args,check=True)
-for name in ['build/classes','build/test']:
-    if Path(name).exists():shutil.rmtree(name)
-    Path(name).mkdir(parents=True)
-run('javac','--release','21','-encoding','UTF-8','-proc:none','-cp',os.pathsep.join(map(str,paths)),'-d','build/classes',*Path('src').rglob('*.java'))
-run('javac','--release','21','-cp','build/classes','-d','build/test','test/Test.java')
-run('java','-ea','-cp',os.pathsep.join(['build/classes','build/test']),'v2.Test')
-run('jar','cf','TotemCounter-v2.1.2-1.21.11.jar','-C','build/classes','.','-C','res','.')
+for sub in ['classes','tests']:(d/sub).mkdir()
+run('javac','--release',target,'-proc:none','-encoding','UTF-8','-cp',cp+os.pathsep+str(d/'keys.jar'),'-d',d/'classes',*sorted((d/'src').rglob('*.java')))
+run('javac','--release',target,'-encoding','UTF-8','-cp',d/'classes','-d',d/'tests',ROOT/'test/Test.java')
+run('java','-ea','-cp',os.pathsep.join(str(d/s) for s in ['classes','tests']),'v2.Test')
+run('jar','cf',d/f'TotemCounter-v2.2.0-{v}.jar','-C',d/'classes','.','-C',d/'res','.')

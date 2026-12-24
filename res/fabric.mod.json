@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "totemcounter_v2",
-  "version": "2.1.2",
+  "version": "2.2.0",
   "name": "TotemCounter v2",
   "authors": [
     "testmaster7"
@@ -11,6 +11,9 @@
   "entrypoints": {
     "modmenu": [
       "v2.Menu"
+    ],
+    "client": [
+      "v2.Bindings"
     ]
   },
   "mixins": [
@@ -19,7 +22,8 @@
   "depends": {
     "minecraft": "1.21.11",
     "java": ">=21",
-    "fabricloader": ">=0.18.0"
+    "fabricloader": ">=0.18.0",
+    "fabric-api": "*"
   },
   "icon": "assets/totemcounter_v2/icon.png"
 }

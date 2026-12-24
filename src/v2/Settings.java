@@ -37,7 +37,7 @@ public class Settings extends class_437 {
   }
   button(0,6,class_2561.method_43470(tr(24)),b->mc().method_1507(new Editor(this)));
   button(1,6,class_2561.method_43470("文 / A    "+new String[]{"English","Español","Français","Deutsch","日本語","Русский"}[lang]),b->{lang=(lang+1)%6;save();method_37067();method_25426();});
-  button(0,7,class_2561.method_43470(tr(19)+"  [F10]"),b->{fight.clear();b.method_25355(class_2561.method_43470(tr(23)).method_54663(0x88ff99));});
+  button(0,7,class_2561.method_43470(tr(19)+"  ["+Bindings.label(Bindings.reset)+"]"),b->{fight.clear();b.method_25355(class_2561.method_43470(tr(23)).method_54663(0x88ff99));});
   button(1,7,class_2561.method_43470(tr(20)),b->method_25419());
  }
  @Override public void method_25394(class_332 g,int x,int y,float delta){
@@ -49,7 +49,7 @@ public class Settings extends class_437 {
   g.method_25300(field_22793,field_22793.method_27523(nick,200)+"   "+score,cx,top-30,Editor.hues[tint]);
   String[] solo={"Only me","Solo yo","Moi seul","Nur ich","自分のみ","Только я"};
   String[] all={"Everyone","Todos","Tout le monde","Alle","全員","Все"};
-  g.method_25300(field_22793,"F9  ·  "+(roster.selfOnly?all:solo)[lang]+"     F10  ·  "+tr(19),cx,top-16,0xffdddddd);
+  g.method_25300(field_22793,Bindings.label(Bindings.view)+"  ·  "+(roster.selfOnly?all:solo)[lang]+"     "+Bindings.label(Bindings.reset)+"  ·  "+tr(19),cx,top-16,0xffdddddd);
  }
  @Override public void method_25419(){mc().method_1507(parent);}
 }

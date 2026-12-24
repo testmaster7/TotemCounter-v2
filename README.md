@@ -2,21 +2,35 @@
 
 Made by testmaster7 · [Discord](https://discord.gg/1989xcpvp)
 
-**[Download v2.1.2 for Fabric 1.21.11](https://github.com/testmaster7/TotemCounter-v2/releases/download/v2.1.2/TotemCounter-v2.1.2-1.21.11.jar)**
-
 Track your totem pops and nearby players within 70 blocks. When someone leaves range, their row disappears. If they return before a reset, their count picks up where it left off.
 
-## Install
+**Fabric • Minecraft Java 1.21 through 26.4**
 
-Use Java 21 and Fabric Loader 0.18 or newer for Minecraft Java 1.21.11. Remove earlier TotemCounter JARs, put the downloaded JAR in your instance’s `mods` folder, and launch Fabric. Mod Menu is optional.
+Install [Fabric API](https://modrinth.com/mod/fabric-api) for your Minecraft version, remove the older counter, and put **one** matching JAR in your mods folder. Use Java 21 for 1.21.x and Java 25 for 26.x. Mod Menu is optional.
 
-## Controls
+## Key binds
 
-| Key | Action |
+Go to **Options → Controls → Key Binds → TotemCounter v2**. Select an action and press a new key or mouse button. Minecraft saves the change.
+
+| Default | Action |
 | --- | --- |
-| L | Open settings. This takes priority over Advancements in game. |
-| F9 | Switch between your own row and everyone nearby. Pops keep counting in both views. |
-| F10 | Reset all counts. |
+| L | Open settings |
+| F9 | Switch between your own row and everyone nearby |
+| F10 | Reset all pop counts |
+
+L also opens Advancements by default. TotemCounter takes priority while the bindings match. Rebind either action to use both. The mod settings screen shows your current HUD and reset keys.
+
+## Downloads
+
+[1.21](https://github.com/testmaster7/TotemCounter-v2/releases/download/v2.2.0/TotemCounter-v2.2.0-1.21.jar) · [1.21.1](https://github.com/testmaster7/TotemCounter-v2/releases/download/v2.2.0/TotemCounter-v2.2.0-1.21.1.jar) · [1.21.2](https://github.com/testmaster7/TotemCounter-v2/releases/download/v2.2.0/TotemCounter-v2.2.0-1.21.2.jar) · [1.21.3](https://github.com/testmaster7/TotemCounter-v2/releases/download/v2.2.0/TotemCounter-v2.2.0-1.21.3.jar) · [1.21.4](https://github.com/testmaster7/TotemCounter-v2/releases/download/v2.2.0/TotemCounter-v2.2.0-1.21.4.jar) · [1.21.5](https://github.com/testmaster7/TotemCounter-v2/releases/download/v2.2.0/TotemCounter-v2.2.0-1.21.5.jar)
+
+[1.21.6](https://github.com/testmaster7/TotemCounter-v2/releases/download/v2.2.0/TotemCounter-v2.2.0-1.21.6.jar) · [1.21.7](https://github.com/testmaster7/TotemCounter-v2/releases/download/v2.2.0/TotemCounter-v2.2.0-1.21.7.jar) · [1.21.8](https://github.com/testmaster7/TotemCounter-v2/releases/download/v2.2.0/TotemCounter-v2.2.0-1.21.8.jar) · [1.21.9](https://github.com/testmaster7/TotemCounter-v2/releases/download/v2.2.0/TotemCounter-v2.2.0-1.21.9.jar) · [1.21.10](https://github.com/testmaster7/TotemCounter-v2/releases/download/v2.2.0/TotemCounter-v2.2.0-1.21.10.jar) · [1.21.11](https://github.com/testmaster7/TotemCounter-v2/releases/download/v2.2.0/TotemCounter-v2.2.0-1.21.11.jar)
+
+[26.1](https://github.com/testmaster7/TotemCounter-v2/releases/download/v2.2.0/TotemCounter-v2.2.0-26.1.jar) · [26.1.1](https://github.com/testmaster7/TotemCounter-v2/releases/download/v2.2.0/TotemCounter-v2.2.0-26.1.1.jar) · [26.1.2](https://github.com/testmaster7/TotemCounter-v2/releases/download/v2.2.0/TotemCounter-v2.2.0-26.1.2.jar) · [26.2](https://github.com/testmaster7/TotemCounter-v2/releases/download/v2.2.0/TotemCounter-v2.2.0-26.2.jar) · [26.3](https://github.com/testmaster7/TotemCounter-v2/releases/download/v2.2.0/TotemCounter-v2.2.0-26.3.jar) · [26.4](https://github.com/testmaster7/TotemCounter-v2/releases/download/v2.2.0/TotemCounter-v2.2.0-26.4.jar)
+
+[All 18 builds in one ZIP](https://github.com/testmaster7/TotemCounter-v2/releases/download/v2.2.0/TotemCounter-v2.2.0-Fabric.zip) · [Source](https://github.com/testmaster7/TotemCounter-v2/releases/download/v2.2.0/TotemCounter-v2.2.0-source.zip)
+
+Extract only the JAR for your exact game version. Each build passed headless Fabric loading, mixin and key remapping checks. Live multiplayer and visual checks are still pending.
 
 You can also open **Mod Menu → TotemCounter v2 → Configure**. Choose **Edit HUD** to drag the list. Scroll to resize it, right-click to adjust opacity, and press **C** to cycle colors. **R** restores the layout defaults and **Esc** saves.
 
@@ -30,13 +44,8 @@ You can also open **Mod Menu → TotemCounter v2 → Configure**. Choose **Edit 
 
 Independent edition based on [uku’s TotemCounter](https://modrinth.com/mod/totemcounter). Original listing icon by Marlow. See [credits](res/CREDITS.txt) and the [upstream MIT notice](res/UPSTREAM-LICENSE.txt).
 
-## Rebuild
+## Build from source
 
-Use Python 3.10+, JDK 21 and a Fabric 1.21.11 installation launched at least once. Run python rebuild.py with three paths in order, quoting paths containing spaces.
+Use Python 3.10+ and a JDK supporting your target Java version. The source template uses Fabric intermediary names for 1.21.11. The generator adapts it for each release, including the named Minecraft 26.x APIs.
 
-1. The instance's .fabric/remappedJars/minecraft-1.21.11-*/client-intermediary.jar
-2. The launcher libraries directory with the matching Minecraft and Fabric dependencies. Use an isolated set if multiple versions are present. The script prints selected files and chooses the newest modification time per dependency.
-3. Mod Menu for 1.21.11, required only at compile time.
-
-The source uses Fabric intermediary names directly. The script compiles, runs the fight tests and packages resources. Tested with Fabric Loader 0.20.1 and Mod Menu 17.1.0-beta.2. The alternative build.sh accepts a preassembled CP environment variable. Game libraries are not distributed.
-
+Run `python rebuild.py VERSION CLASSPATH FABRIC_API_JAR`. Use a quoted classpath containing the target client, its launcher libraries, Fabric Loader, Sponge Mixin, and Mod Menu. For 1.21.x use Fabric's remapped client-intermediary.jar. For 26.x use the official client JAR. Supply the matching full Fabric API JAR separately. Output and generated sources go under `build/VERSION/`. The build runs the included Java tests.

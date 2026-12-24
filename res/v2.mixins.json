@@ -1,1 +1,17 @@
-{"required":true,"package":"v2.hook","compatibilityLevel":"JAVA_21","client":["Packets","Attack","Hud","Names","Tab","Keys","Tick","Bar"],"injectors":{"defaultRequire":1}}
+{
+  "required": true,
+  "package": "v2.hook",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "Packets",
+    "Attack",
+    "Hud",
+    "Names",
+    "Tab",
+    "Tick",
+    "Bar"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

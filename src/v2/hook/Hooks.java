@@ -37,12 +37,6 @@ import v2.Counter;
   if(Counter.on(3))ci.setReturnValue(Counter.label(ci.getReturnValue(),e.method_2966().id()));
  }
 }
-@Mixin(class_309.class) abstract class Keys {
- @Inject(method="method_1466",at=@At("HEAD"),cancellable=true)
- private void tcKey(long w,int action,class_11908 k,CallbackInfo ci){
-  if(action==1 && (k.comp_4797()&15)==0 && Counter.key(k.comp_4795()))ci.cancel();
- }
-}
 @Mixin(class_310.class) abstract class Tick {
  @Inject(method="method_1574",at=@At("HEAD"))
  private void tcTick(CallbackInfo ci){Counter.tick();}
