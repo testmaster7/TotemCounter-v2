@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "totemcounter_v2",
+  "version": "2.1.2",
+  "name": "TotemCounter v2",
+  "authors": [
+    "testmaster7"
+  ],
+  "description": "Made by testmaster7\nhttps://discord.gg/1989xcpvp",
+  "environment": "client",
+  "entrypoints": {
+    "modmenu": [
+      "v2.Menu"
+    ]
+  },
+  "mixins": [
+    "v2.mixins.json"
+  ],
+  "depends": {
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabricloader": ">=0.18.0"
+  },
+  "icon": "assets/totemcounter_v2/icon.png"
+}

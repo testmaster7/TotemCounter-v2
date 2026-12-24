@@ -1,0 +1,4 @@
+TotemCounter listing icon by Marlow, from https://modrinth.com/mod/totemcounter
+https://cdn.modrinth.com/data/T9R7YTnA/287bd462ce813d2089beb0a436478b68c285e721.webp
+Original project by uku https://github.com/uku3lig/totemcounter
+See UPSTREAM-LICENSE.txt. This is an independent modification.
